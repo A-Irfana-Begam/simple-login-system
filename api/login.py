@@ -41,9 +41,9 @@ class handler(BaseHTTPRequestHandler):
 
             with urllib.request.urlopen(request, timeout=15) as response:
                 users = json.loads(response.read().decode("utf-8"))
-
-            if not users:
-                return self.respond(401, "Invalid username or password.")
+                
+                if not users:
+                    return self.respond(404, "Account not found. Please register first.")
 
             stored_hash = users[0]["password_hash"]
             salt, saved_hash = stored_hash.split("$", 1)
